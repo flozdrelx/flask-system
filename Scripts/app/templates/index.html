@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1'>
+        <link rel='stylesheet' href='{{ url_for("static", filename="css/styles.css") }}'>
+        <title>Sign Up</title>
+    </head>
+    <body>
+        <main class='page'>
+            <section class='auth-card' aria-labelledby='signup-title'>
+                <p class='eyebrow'>Create account</p>
+                <h1 id='signup-title'>Sign Up</h1>
+                <p class='lead'>Already registered? <a href='{{ url_for("auth.login") }}'>Log in</a> to access your dashboard.</p>
+                <form method='POST'>
+                    <input type='hidden' name='csrf_token' value='{{ csrf_token() }}'>
+                    <div class='field-stack'>
+                        <p class='field'><input name='username' minlength='4' maxlength='19' required autocomplete='username' placeholder='Username'></p>
+                        <p class='field'><input name='password' type='password' minlength='8' maxlength='128' required autocomplete='new-password' placeholder='Password'></p>
+                        <p class='field'><input name='confirm_password' type='password' minlength='8' maxlength='128' required autocomplete='new-password' placeholder='Confirm password'></p>
+                    </div>
+                    {% with messages = get_flashed_messages() %}
+                        {% if messages %}
+                            <div class='messages' role='alert'>
+                                {% for message in messages %}
+                                    <p class='message'>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+                    <button type='submit'>Sign up</button>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

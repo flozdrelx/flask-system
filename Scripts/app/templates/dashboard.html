@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1'>
+        <link rel='stylesheet' href='{{ url_for("static", filename="css/styles.css") }}'>
+        <title>{{ username }} dashboard</title>
+    </head>
+    <body>
+        <main class='page'>
+            <section class='dashboard-shell' aria-labelledby='dashboard-title'>
+                <p class='eyebrow'>Dashboard</p>
+                <h1 id='dashboard-title'>Welcome, {{ username }}!</h1>
+                <div class='dashboard-meta'>
+                    <div class='status-panel'>
+                        <p>Your session is active and your account is ready.</p>
+                    </div>
+                    <form method='POST' action='{{ url_for("auth.logout") }}'>
+                        <input type='hidden' name='csrf_token' value='{{ csrf_token() }}'>
+                        <button type='submit'>Log out</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
